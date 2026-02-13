@@ -10,8 +10,8 @@ cv:
   social_networks:
     - network: LinkedIn
       username: kamran-karami-9a8024a5
-    - network: GitHub
-      username: kk21717
+    # - network: GitHub
+    #   username: kk21717
   custom_connections:
   sections:
     Summary:

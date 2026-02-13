@@ -1,0 +1,13 @@
+# RenderCV build output
+rendercv_output/
+
+# Visual Studio
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Claude Code
+.claude/
