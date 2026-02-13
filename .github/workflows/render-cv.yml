@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 jobs:
   render:
@@ -32,11 +31,14 @@ jobs:
       - name: Render CV
         run: rendercv render Kamran_Karami_CV.yaml
 
+      - name: List rendered output
+        run: ls -la rendercv_output/
+
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
           name: CV-PDF
-          path: rendercv_output/Kamran_Karami_CV.pdf
+          path: rendercv_output/*.pdf
 
       - name: Upload all rendered outputs
         uses: actions/upload-artifact@v4
@@ -48,14 +50,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f rendercv_output/Kamran_Karami_CV.pdf rendercv_output/Kamran_Karami_CV.md
+          git add -f rendercv_output/*.pdf rendercv_output/*.md
           git diff --staged --quiet || git commit -m "ci: update rendered CV [skip ci]"
           git push
-
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./rendercv_output
-          publish_branch: gh-pages
-          keep_files: false
