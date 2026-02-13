@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   render:
@@ -53,3 +54,11 @@ jobs:
           git add -f rendercv_output/*.pdf rendercv_output/*.md
           git diff --staged --quiet || git commit -m "ci: update rendered CV [skip ci]"
           git push
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./rendercv_output
+          publish_branch: gh-pages
+          keep_files: false

@@ -6,14 +6,14 @@ My CV, built with [RenderCV](https://github.com/rendercv/rendercv) and automatic
 
 ## View / Download
 
-- **Latest build:** Download from the [Actions tab](https://github.com/kk21717/cv/actions) (click a run → Artifacts → CV-PDF)
+- **Live PDF:** [https://kk21717.github.io/cv/Kamran_Karami_CV.pdf](https://kk21717.github.io/cv/Kamran_Karami_CV.pdf)
 - **Latest release:** [GitHub Releases](https://github.com/kk21717/cv/releases/latest)
 
 ## How It Works
 
 1. Edit `Kamran_Karami_CV.yaml` and push to `master`
 2. GitHub Actions renders the CV to PDF using RenderCV
-3. The PDF is committed back to the repo and uploaded as a build artifact
+3. The PDF is committed back to the repo and deployed to GitHub Pages
 4. To create a versioned release: `git tag v1.0 && git push origin v1.0`
 
 ## Local Development
